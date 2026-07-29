@@ -16,7 +16,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/takt/profile")
+@RequestMapping("/profile")
 @RequiredArgsConstructor
 @Tag(name = "Profile", description = "Perfil do usuário autenticado")
 @SecurityRequirement(name = "bearerAuth")

@@ -17,6 +17,7 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <docker.image.name>fagnerrumenigg/takt</docker.image.name>
+        <docker.image.tag>latest</docker.image.tag>
     </properties>
 
     <dependencyManagement>
@@ -154,7 +155,7 @@
                                         <argument>buildx</argument>
                                         <argument>create</argument>
                                         <argument>--name</argument>
-                                        <argument>takt-builder</argument>
+                                        <argument>trio-parada-dura-builder</argument>
                                         <argument>--driver</argument>
                                         <argument>docker-container</argument>
                                         <argument>--use</argument>
@@ -177,12 +178,12 @@
                                         <argument>buildx</argument>
                                         <argument>build</argument>
                                         <argument>--builder</argument>
-                                        <argument>takt-builder</argument>
+                                        <argument>trio-parada-dura-builder</argument>
                                         <argument>--platform</argument>
                                         <argument>linux/amd64,linux/arm64</argument>
                                         <argument>--push</argument>
                                         <argument>-t</argument>
-                                        <argument>${docker.image.name}:${project.version}</argument>
+                                        <argument>${docker.image.name}:${docker.image.tag}</argument>
                                         <argument>.</argument>
                                     </arguments>
                                 </configuration>

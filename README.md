@@ -20,6 +20,17 @@ API Java/Spring Boot para autenticação, recuperação de senha e perfil de usu
 5. Suba a aplicação com `docker compose up`.
 6. Abra `http://localhost:8080/swagger-ui.html` para testar a API.
 
+### Expor com ngrok
+Se quiser acessar a aplicação fora da sua rede local, adicione o token do ngrok no `.env` e suba o compose normalmente:
+```env
+NGROK_AUTHTOKEN=seu-token-ngrok
+```
+Depois rode:
+```bash
+docker compose --profile tunnel up
+```
+O túnel vai usar `docker/ngrok.yml` e apontar para `host.docker.internal:8080`. O painel local do ngrok fica em `http://localhost:4040`.
+
 ### `.env`
 ```env
 POSTGRES_DB=takt
@@ -45,6 +56,7 @@ docker compose up
 - `SPRING_DATASOURCE_USERNAME` - usuário do datasource local
 - `SPRING_DATASOURCE_PASSWORD` - senha do datasource local
 - `JWT_SECRET` - segredo do JWT
+- `NGROK_AUTHTOKEN` - token do ngrok para abrir túnel público
 
 ## Fluxo local recomendado
 - `docker compose up`

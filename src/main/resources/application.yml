@@ -1,25 +1,31 @@
 spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:../infra/.env[.properties],optional:file:infra/.env[.properties]
   application:
     name: takt
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5435/takt}
-    username: ${SPRING_DATASOURCE_USERNAME:takt}
-    password: ${SPRING_DATASOURCE_PASSWORD:takt}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:takt}}
+    username: ${SPRING_DATASOURCE_USERNAME:${DB_USERNAME:entertainme}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${DB_PASSWORD:secret}}
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     properties:
       hibernate:
+        hbm2ddl:
+          create_namespaces: true
         jdbc:
           time_zone: UTC
     open-in-view: false
-
 app:
   jwt:
     secret: ${JWT_SECRET:dev-secret-change-me-dev-secret-change-me}
     access-token-expiration-ms: 3600000
     refresh-token-expiration-ms: 2592000000
+
+server:
+  port: ${SERVER_PORT:8091}
 
 springdoc:
   swagger-ui:

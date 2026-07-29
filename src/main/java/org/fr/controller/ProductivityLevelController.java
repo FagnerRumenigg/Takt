@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/takt/productivity-levels")
+@RequestMapping("/productivity-levels")
 @RequiredArgsConstructor
 @Tag(name = "Productivity Levels", description = "Níveis de produtividade do usuário")
 @SecurityRequirement(name = "bearerAuth")

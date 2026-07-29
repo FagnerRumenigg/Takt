@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/takt/time-entries")
+@RequestMapping("/time-entries")
 @RequiredArgsConstructor
 @Tag(name = "Time Entries", description = "Blocos de tempo")
 @SecurityRequirement(name = "bearerAuth")

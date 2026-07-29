@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.LocalDate;
 
 @RestController
-@RequestMapping("/takt/calendar")
+@RequestMapping("/calendar")
 @RequiredArgsConstructor
 @Tag(name = "Calendar", description = "Dados para o dashboard diário")
 @SecurityRequirement(name = "bearerAuth")
