@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.util.UUID;
 
 @Entity
@@ -14,6 +15,8 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 public class TimeEntry {
+
+    private static final ZoneId DEFAULT_ZONE = ZoneId.of("America/Sao_Paulo");
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -51,13 +54,13 @@ public class TimeEntry {
 
     @PrePersist
     void prePersist() {
-        var now = OffsetDateTime.now();
+        var now = OffsetDateTime.now(DEFAULT_ZONE);
         createdAt = now;
         updatedAt = now;
     }
 
     @PreUpdate
     void preUpdate() {
-        updatedAt = OffsetDateTime.now();
+        updatedAt = OffsetDateTime.now(DEFAULT_ZONE);
     }
 }

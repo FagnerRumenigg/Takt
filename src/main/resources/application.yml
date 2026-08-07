@@ -16,7 +16,7 @@ spring:
         hbm2ddl:
           create_namespaces: true
         jdbc:
-          time_zone: UTC
+          time_zone: America/Sao_Paulo
     open-in-view: false
 app:
   jwt:

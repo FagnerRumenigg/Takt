@@ -107,3 +107,8 @@ Para gerar e publicar a imagem `arm64`:
 mvn clean install -Pbuild-image
 ```
 Esse perfil faz push da imagem Docker para `linux/amd64` e `linux/arm64` no Docker Hub.
+
+Para atualizar o container com a imagem publicada, execute na pasta `infra`:
+```bash
+docker compose -f docker-compose.shared-database.yml up -d --pull always --force-recreate --no-deps takt
+```

@@ -45,9 +45,12 @@ class TimeEntryServiceTest {
         when(timeEntryRepository.existsByUser_UsernameAndStartDateLessThanAndEndDateGreaterThan(any(), any(), any())).thenReturn(false);
         when(timeEntryRepository.save(any(TimeEntry.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        var response = timeEntryService.create("fagner", new TimeEntryRequest(category.getId(), "Título", LocalDateTime.now(), LocalDateTime.now().plusHours(1), null, "Nota"));
+        var response = timeEntryService.create("fagner", new TimeEntryRequest(category.getId(), "Título", LocalDateTime.of(2026, 8, 7, 15, 0), LocalDateTime.of(2026, 8, 7, 16, 0), null, "Nota"));
 
         assertThat(response.title()).isEqualTo("Título");
+        verify(timeEntryRepository).save(argThat(entry ->
+                entry.getStartDate().toString().equals("2026-08-07T15:00-03:00") &&
+                entry.getEndDate().toString().equals("2026-08-07T16:00-03:00")));
     }
 
     @Test
