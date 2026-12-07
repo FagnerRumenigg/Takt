@@ -1,12 +1,7 @@
 .git
 .idea
 .mvn
-src
 target
-!target/
-target/*
-!target/takt-1.0.0.jar
 *.log
 *.pid
-*.sql
 *.dump
