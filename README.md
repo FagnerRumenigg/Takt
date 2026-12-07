@@ -1,6 +1,8 @@
 # Takt
 
-API Java/Spring Boot para autenticação, recuperação de senha e perfil de usuário.
+API Java/Spring Boot de controle de tempo e produtividade: autenticação, perfil, categorias, níveis de produtividade, blocos de tempo e calendário.
+
+Front-end: [takt-app](https://github.com/frgiovanna/takt-app), de [@frgiovanna](https://github.com/frgiovanna).
 
 ## Stack
 - Java 21
@@ -10,61 +12,35 @@ API Java/Spring Boot para autenticação, recuperação de senha e perfil de usu
 - PostgreSQL
 - Swagger/OpenAPI
 
-## Instalação
+## Como rodar
 
-### Passo a passo
-1. Instale o Docker Desktop e confirme `docker --version` e `docker compose version`.
-2. Clone o repositório e entre na pasta do projeto.
-3. Crie o arquivo `.env` na raiz.
-4. Faça login no Docker Hub com `docker login` se a imagem estiver privada.
-5. Suba a aplicação com `docker compose up`.
-6. Abra `http://localhost:8080/swagger-ui.html` para testar a API.
+Você só precisa do Docker.
 
-### Expor com ngrok
-Se quiser acessar a aplicação fora da sua rede local, adicione o token do ngrok no `.env` e suba o compose normalmente:
-```env
-NGROK_AUTHTOKEN=seu-token-ngrok
-```
-Depois rode:
 ```bash
-docker compose --profile tunnel up
-```
-O túnel vai usar `docker/ngrok.yml` e apontar para `host.docker.internal:8080`. O painel local do ngrok fica em `http://localhost:4040`.
-
-### `.env`
-```env
-POSTGRES_DB=takt
-POSTGRES_USER=takt
-POSTGRES_PASSWORD=takt
-SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/takt
-SPRING_DATASOURCE_USERNAME=takt
-SPRING_DATASOURCE_PASSWORD=takt
-JWT_SECRET=dev-secret-change-me-dev-secret-change-me
+git clone https://github.com/FagnerRumenigg/Takt.git
+cd Takt
+docker compose up --build -d
 ```
 
-### Reset
+Depois, abra `http://localhost:8080/takt/swagger-ui.html`.
+
+O Compose compila a aplicação e sobe a API com um PostgreSQL próprio. As migrations criam o schema e as categorias globais.
+
+Se as portas 8080 ou 5432 estiverem ocupadas, defina `API_HOST_PORT` ou `DB_HOST_PORT` antes de subir.
+
+### Primeiro acesso
+1. Crie a conta em `POST /takt/auth/register`.
+2. Pegue o link de confirmação do e-mail no log: `docker compose logs -f api`.
+3. Faça login e use o access token no botão `Authorize` do Swagger.
+
+### Parar ou recomeçar
 ```bash
-docker compose down -v
-docker compose up
+docker compose down      # para e mantém os dados
+docker compose down -v   # apaga o banco
 ```
 
 ## Variáveis
-- `POSTGRES_DB` - nome do banco
-- `POSTGRES_USER` - usuário do banco
-- `POSTGRES_PASSWORD` - senha do banco
-- `SPRING_DATASOURCE_URL` - URL do datasource local
-- `SPRING_DATASOURCE_USERNAME` - usuário do datasource local
-- `SPRING_DATASOURCE_PASSWORD` - senha do datasource local
-- `JWT_SECRET` - segredo do JWT
-- `NGROK_AUTHTOKEN` - token do ngrok para abrir túnel público
-
-## Fluxo local recomendado
-- `docker compose up`
-- abrir Swagger
-- usar `POST /takt/auth/register`
-- confirmar e-mail via log do container `takt-app`
-- fazer login
-- usar `Authorize` no Swagger com o access token
+Fora do Compose, a aplicação exige `DB_PASSWORD` e `JWT_SECRET` (pelo menos 32 caracteres), no ambiente ou em um arquivo `.env` na raiz. Opcionais: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME` e `SERVER_PORT`.
 
 ## Endpoints principais
 - `POST /takt/auth/register`
@@ -94,21 +70,14 @@ docker compose up
 - `birthDate` usa formato `dd/MM/yyyy`
 - os links de e-mail são simulados em log por enquanto
 - o acesso autenticado usa `Bearer <accessToken>`
-- a imagem do app é publicada no Docker Hub como `fagnerrumenigg/takt:1.0.0`
-- os valores do `.env` e do `application.yml` são apenas para desenvolvimento local
+- as credenciais do `docker-compose.yml` são apenas para desenvolvimento local
 - `POST /takt/auth/register` cria automaticamente os 4 níveis padrão de produtividade do usuário
 - blocos de tempo validam título obrigatório, nota opcional, limite de 500 caracteres, ordem temporal e conflito de horários
 - `GET /takt/calendar` reúne blocos do dia, categorias e níveis de produtividade para o dashboard diário
 - o seed inicial cria categorias globais padrão: Reunião, Programação, Estudo, Pausa, Almoço e Exercício
 
 ## Build de release
-Para gerar e publicar a imagem `arm64`:
+Para gerar e publicar no Docker Hub a imagem `linux/amd64` e `linux/arm64`:
 ```bash
 mvn clean install -Pbuild-image
-```
-Esse perfil faz push da imagem Docker para `linux/amd64` e `linux/arm64` no Docker Hub.
-
-Para atualizar o container com a imagem publicada, execute na pasta `infra`:
-```bash
-docker compose -f docker-compose.shared-database.yml up -d --pull always --force-recreate --no-deps takt
 ```
