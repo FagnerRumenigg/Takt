@@ -7,6 +7,11 @@ spring:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:takt}}
     username: ${SPRING_DATASOURCE_USERNAME:${DB_USERNAME:entertainme}}
     password: ${SPRING_DATASOURCE_PASSWORD:${DB_PASSWORD}}
+  flyway:
+    enabled: ${SPRING_FLYWAY_ENABLED:true}
+    baseline-on-migrate: ${SPRING_FLYWAY_BASELINE_ON_MIGRATE:true}
+    baseline-version: ${SPRING_FLYWAY_BASELINE_VERSION:1}
+    locations: classpath:db/migration
   jpa:
     hibernate:
       ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
