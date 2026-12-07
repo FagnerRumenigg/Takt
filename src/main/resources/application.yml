@@ -1,12 +1,17 @@
 spring:
   config:
-    import: optional:file:.env[.properties],optional:file:../infra/.env[.properties],optional:file:infra/.env[.properties]
+    import: optional:file:.env[.properties]
   application:
     name: takt
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:takt}}
     username: ${SPRING_DATASOURCE_USERNAME:${DB_USERNAME:entertainme}}
-    password: ${SPRING_DATASOURCE_PASSWORD:${DB_PASSWORD:secret}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${DB_PASSWORD}}
+  flyway:
+    enabled: ${SPRING_FLYWAY_ENABLED:true}
+    baseline-on-migrate: ${SPRING_FLYWAY_BASELINE_ON_MIGRATE:true}
+    baseline-version: ${SPRING_FLYWAY_BASELINE_VERSION:1}
+    locations: classpath:db/migration
   jpa:
     hibernate:
       ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
@@ -20,7 +25,7 @@ spring:
     open-in-view: false
 app:
   jwt:
-    secret: ${JWT_SECRET:dev-secret-change-me-dev-secret-change-me}
+    secret: ${JWT_SECRET}
     access-token-expiration-ms: 3600000
     refresh-token-expiration-ms: 2592000000
 

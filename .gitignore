@@ -47,3 +47,7 @@ build/
 
 ### Docker ###
 docker-data/
+
+### Fora deste repositório ###
+/frontend/
+/infra/
