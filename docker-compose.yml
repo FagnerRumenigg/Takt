@@ -1,0 +1,42 @@
+# Ambiente local de teste: as credenciais abaixo não valem fora da sua máquina.
+name: takt
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: takt_test
+      POSTGRES_USER: takt_test
+      POSTGRES_PASSWORD: takt_test_password
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-5432}:5432"
+    volumes:
+      - takt-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U takt_test -d takt_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build: .
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: takt_test
+      DB_USERNAME: takt_test
+      DB_PASSWORD: takt_test_password
+      JWT_SECRET: takt-test-only-secret-do-not-use-in-production
+      SERVER_PORT: 8080
+      SERVER_SERVLET_CONTEXT_PATH: /takt
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_FLYWAY_BASELINE_ON_MIGRATE: "true"
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  takt-postgres:
