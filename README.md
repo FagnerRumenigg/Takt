@@ -30,7 +30,7 @@ Se as portas 8080 ou 5432 estiverem ocupadas, defina `API_HOST_PORT` ou `DB_HOST
 
 ### Primeiro acesso
 1. Crie a conta em `POST /takt/auth/register`.
-2. Pegue o link de confirmação do e-mail no log: `docker compose logs -f api`.
+2. O e-mail é simulado no log: rode `docker compose logs api`, copie o `token` do link de confirmação e envie em `POST /takt/auth/confirm-email?token=...`.
 3. Faça login e use o access token no botão `Authorize` do Swagger.
 
 ### Parar ou recomeçar
